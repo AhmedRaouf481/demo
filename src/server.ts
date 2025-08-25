@@ -24,6 +24,15 @@ const angularApp = new AngularNodeAppEngine();
  * ```
  */
 
+// Simple demo API returning server timestamp
+app.get('/api/time', (req, res) => {
+  res.json({
+    now: new Date().toISOString(),
+    path: req.path,
+    message: 'Hello from Express API',
+  });
+});
+
 /**
  * Serve static files from /browser
  */
